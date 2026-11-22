@@ -114,9 +114,9 @@
     var s = P.state(), groups = {}, order = [];
     s.items.filter(function (i) { return i.src !== 'photo' && i.pid != null; }).forEach(function (i) {
       var p = P.BYID[i.pid], v = p && p.v[i.vi];
-      var k = [i.pid, i.vi, i.shade || '', Math.round(i.w * 100), Math.round(i.d * 100), Math.round(i.h * 100)].join('|');
+      var k = [i.pid, i.vi, i.vname || '', i.shade || '', Math.round(i.w * 100), Math.round(i.d * 100), Math.round(i.h * 100)].join('|');
       if (!groups[k]) {
-        groups[k] = { product: p ? p.name : i.name, range: p ? p.sub : '', variant: v ? v.n : '', size: Math.round(i.w * 100) + ' × ' + Math.round(i.d * 100) + ' × ' + Math.round(i.h * 100) + ' cm' + (i.est ? ' (approx.)' : ''),
+        groups[k] = { product: p ? p.name : i.name, range: p ? p.sub : '', variant: i.vname || (v ? v.n : ''), size: Math.round(i.w * 100) + ' × ' + Math.round(i.d * 100) + ' × ' + Math.round(i.h * 100) + ' cm' + (i.est ? ' (approx.)' : ''),
           colour: i.shade || 'As catalogue', page: p && p.page ? 'p.' + p.page : '', qty: 0 };
         order.push(k);
       }
